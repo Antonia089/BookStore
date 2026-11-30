@@ -24,5 +24,7 @@ namespace BookStore_Data.Entities
         [Phone]
         public string PhoneNumber { get; set; }
         public ICollection<Purchases> Purchases { get; set; }= new List<Purchases>();
+        public Guid? UserId { get; set; }
+        public User? User { get; set; }
     }
 }

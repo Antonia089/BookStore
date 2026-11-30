@@ -24,5 +24,7 @@ namespace BookStore_Data.Entities
         public bool IsDeleted { get; set; }
         public ICollection<Book> Books { get; set; }
         public string FullName => $"{FirstName} {LastName}";
+        public Guid? UserId { get; set; }
+        public User? User { get; set; }
     }
 }

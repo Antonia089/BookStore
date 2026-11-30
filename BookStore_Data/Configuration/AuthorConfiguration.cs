@@ -22,6 +22,10 @@ namespace BookStore_Data.Configuration
             builder.Property(a => a.Country)
                 .IsRequired()
                 .HasMaxLength(100);
+            builder.HasOne(p => p.User)
+              .WithOne(u => u.Author)
+              .HasForeignKey<Author>(p => p.UserId)
+              .OnDelete(DeleteBehavior.Restrict);
             builder.HasData
                  (
                 new Author

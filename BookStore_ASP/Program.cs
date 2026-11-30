@@ -1,6 +1,8 @@
 using Book_Core.Interfaces;
 using Book_Core.Services;
 using BookStore_Data;
+using BookStore_Data.Entities;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookStore_ASP
@@ -16,6 +18,9 @@ namespace BookStore_ASP
             builder.Services.AddDbContext<BookStoreDataDbContext>(options =>
             options.UseSqlServer(
             builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddIdentity<User, IdentityRole<Guid>>()
+    .AddEntityFrameworkStores<BookStoreDataDbContext>()
+    .AddDefaultTokenProviders();
             builder.Services.AddScoped<IClientService, ClientService>();
             builder.Services.AddScoped<IBookService, BookService>();
             builder.Services.AddScoped<IAuthorService, AuthorService>();
@@ -36,6 +41,7 @@ namespace BookStore_ASP
 
             app.UseRouting();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapControllerRoute(

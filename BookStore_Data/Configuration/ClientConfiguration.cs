@@ -24,6 +24,10 @@ namespace BookStore_Data.Configuration
                 .HasMaxLength(100);
             builder.Property(c => c.PhoneNumber)
                 .IsRequired();
+            builder.HasOne(p => p.User)
+              .WithOne(u => u.Client)
+              .HasForeignKey<Client>(p => p.UserId)
+              .OnDelete(DeleteBehavior.Restrict);
             builder.HasData
                  (
                 new Client
