@@ -46,7 +46,7 @@ namespace BookStore_ASP
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Author}/{action=Index}/{id?}");
+                pattern: "{controller=Account}/{action=Register}/{id?}");
 
             app.Run();
         }
