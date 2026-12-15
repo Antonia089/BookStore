@@ -2,12 +2,14 @@
 using BookStore_ASP.ViewModel.Client;
 using BookStore_Data;
 using BookStore_Data.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookStore_ASP.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class ClientController : Controller
     {
         private readonly IClientService clientService;

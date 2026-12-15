@@ -67,7 +67,7 @@ namespace BookStore_Data.Migrations
                         {
                             Id = 1,
                             Country = "UK",
-                            CreatedOn = new DateTime(2026, 11, 30, 10, 54, 30, 998, DateTimeKind.Local).AddTicks(965),
+                            CreatedOn = new DateTime(2026, 12, 15, 9, 25, 50, 461, DateTimeKind.Local).AddTicks(1650),
                             FirstName = "Zadie",
                             IsDeleted = false,
                             LastName = "Smith"
@@ -76,7 +76,7 @@ namespace BookStore_Data.Migrations
                         {
                             Id = 2,
                             Country = "UK",
-                            CreatedOn = new DateTime(2026, 11, 30, 10, 54, 30, 998, DateTimeKind.Local).AddTicks(1027),
+                            CreatedOn = new DateTime(2026, 12, 15, 9, 25, 50, 461, DateTimeKind.Local).AddTicks(1708),
                             FirstName = "Ian",
                             IsDeleted = false,
                             LastName = "McEwan"
@@ -98,6 +98,9 @@ namespace BookStore_Data.Migrations
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("IsAccepted")
+                        .HasColumnType("bit");
 
                     b.Property<int>("NumberOfPages")
                         .ValueGeneratedOnAdd()
@@ -134,6 +137,7 @@ namespace BookStore_Data.Migrations
                             Id = 1,
                             AuthorId = 1,
                             Genres = "Fiction",
+                            IsAccepted = true,
                             NumberOfPages = 448,
                             Price = 10m,
                             Title = "White Teeth",
@@ -144,6 +148,7 @@ namespace BookStore_Data.Migrations
                             Id = 2,
                             AuthorId = 2,
                             Genres = "Fiction",
+                            IsAccepted = true,
                             NumberOfPages = 331,
                             Price = 10m,
                             Title = "Atonement",
@@ -230,13 +235,13 @@ namespace BookStore_Data.Migrations
                         {
                             BookId = 1,
                             ClientId = 1,
-                            PurchaseDate = new DateTime(2026, 11, 30, 10, 54, 30, 998, DateTimeKind.Local).AddTicks(9261)
+                            PurchaseDate = new DateTime(2026, 12, 15, 9, 25, 50, 461, DateTimeKind.Local).AddTicks(8715)
                         },
                         new
                         {
                             BookId = 2,
                             ClientId = 2,
-                            PurchaseDate = new DateTime(2026, 11, 30, 10, 54, 30, 998, DateTimeKind.Local).AddTicks(9297)
+                            PurchaseDate = new DateTime(2026, 12, 15, 9, 25, 50, 461, DateTimeKind.Local).AddTicks(8746)
                         });
                 });
 

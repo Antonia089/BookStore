@@ -4,11 +4,13 @@ using BookStore_ASP.Models;
 using BookStore_ASP.ViewModel.Author;
 using BookStore_Data;
 using BookStore_Data.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace BookStore_ASP.Controllers
 {
+    [Authorize]
     public class AuthorController : Controller
     {
         private readonly IAuthorService service;
@@ -17,7 +19,7 @@ namespace BookStore_ASP.Controllers
         {
             this.service = service;
         }
-
+        [AllowAnonymous]
         public async Task<IActionResult> Index()
         {
             var authours = await service.GetAllAuthorsAsync();
@@ -37,6 +39,7 @@ namespace BookStore_ASP.Controllers
 
             return View(model);
         }
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> GetFilteredAuthors(string? search, string? specialty, string? sortOrder)
         {
@@ -83,6 +86,7 @@ namespace BookStore_ASP.Controllers
 
             return Json(model);
         }
+        [AllowAnonymous]
         public async Task<IActionResult> Details(int id)
         {
             var author = await service.GetAuthorByIdAsync(id);
@@ -104,10 +108,12 @@ namespace BookStore_ASP.Controllers
 
             return View(model);
         }
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
         }
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Create(CreateAuthorViewModel model)
         {
@@ -129,7 +135,7 @@ namespace BookStore_ASP.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
             var a = await service.GetAuthorByIdAsync(id);
@@ -149,7 +155,7 @@ namespace BookStore_ASP.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<IActionResult> Edit(int id, UpdateAuthorViewModel model)
         {
@@ -178,7 +184,7 @@ namespace BookStore_ASP.Controllers
 
             return View(model);
         }
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var authors = await service.GetAuthorByIdAsync(id);
@@ -198,9 +204,9 @@ namespace BookStore_ASP.Controllers
             return View(model);
         }
 
-
         [HttpPost]
         [ActionName("Delete")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             try

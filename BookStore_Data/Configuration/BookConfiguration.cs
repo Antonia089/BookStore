@@ -71,7 +71,8 @@ namespace BookStore_Data.Configuration
                      YearOfPublication = 2000,
                     Price=10,
                     NumberOfPages=448,
-                    AuthorId = 1
+                    AuthorId = 1,
+                    IsAccepted = true
                 },
                 new Book
                  {
@@ -81,7 +82,8 @@ namespace BookStore_Data.Configuration
                      YearOfPublication = 2001,
                      Price =10,
                         NumberOfPages= 331,
-                    AuthorId = 2
+                    AuthorId = 2,
+                    IsAccepted = true
                 }
                 );
         }

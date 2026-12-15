@@ -31,6 +31,7 @@ namespace BookStore_Data.Entities
         public int AuthorId { get; set; }
         public Author Author { get; set; }
         public ICollection<Purchases> Purchases { get; set; } = new List<Purchases>();
+        public bool IsAccepted { get; set; } = false;
 
     }
 }

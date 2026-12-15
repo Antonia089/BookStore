@@ -2,6 +2,7 @@
 using BookStore_ASP.ViewModel.Book;
 using BookStore_Data;
 using BookStore_Data.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Data.SqlClient;
@@ -10,6 +11,8 @@ using System.Numerics;
 
 namespace BookStore_ASP.Controllers
 {
+    [Authorize]
+
     public class BookController : Controller
     {
         private readonly IBookService bookService;
@@ -20,7 +23,7 @@ namespace BookStore_ASP.Controllers
             this.bookService = b;
             this.authorService = h;
         }
-
+        [AllowAnonymous]
         public async Task<IActionResult> Index(string? search, decimal? minBeds, string? sortOrder)
         {
             var b = await bookService.GetAllBooksAsync(search,minBeds,sortOrder);
@@ -45,8 +48,8 @@ namespace BookStore_ASP.Controllers
             return View(model);
         }
 
-       
-            public async Task<IActionResult> Details(int id)
+        [AllowAnonymous]
+        public async Task<IActionResult> Details(int id)
         {
             var b = await bookService.GetBookDetailsAsync(id);
 
@@ -69,11 +72,8 @@ namespace BookStore_ASP.Controllers
             return View(model);
 
         }
-        
-        
-          
-            
-            [HttpGet]
+        [Authorize(Roles = "Admin")]
+        [HttpGet]
             public async Task<IActionResult> Create()
             {
                 var authors = await authorService.GetAllAuthorsAsync();
@@ -93,10 +93,10 @@ namespace BookStore_ASP.Controllers
 
             return View(model);
             }
-        
-        
 
 
+
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateBookViewModel model)
@@ -121,8 +121,7 @@ namespace BookStore_ASP.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id)
         {
             var book = await bookService.GetBookByIdAsync(id);
@@ -150,12 +149,10 @@ namespace BookStore_ASP.Controllers
                 return View(model);
         
         }
-
-          [HttpPost]
-            [ValidateAntiForgeryToken]
-            public async Task<IActionResult> Edit(
-     int id,
-     UpdateBookViewModel model)
+        [Authorize(Roles = "Admin")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+            public async Task<IActionResult> Edit(int id,UpdateBookViewModel model)
             {
                 if (id != model.Id)
                     return NotFound();
@@ -194,7 +191,7 @@ namespace BookStore_ASP.Controllers
 
       
         }
-
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var b = await bookService.GetBookByIdAsync(id);
@@ -212,13 +209,12 @@ namespace BookStore_ASP.Controllers
 
             return View(model);
         }
-
         [HttpPost]
         [ActionName("Delete")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
            await bookService.DeleteBookAsync(id);
-
             return RedirectToAction(nameof(Index));
         }
     }
